@@ -62,6 +62,27 @@ body{background:#080d14;color:var(--text);font-family:Inter,"Segoe UI",Arial,san
 @media(max-width:800px){.hero-grid{min-height:510px;padding:0 4%}.hero-grid>div:first-child{min-height:510px;align-items:center;text-align:center;padding:60px 4% 75px}.hero .cta-row{justify-content:center}.hero p{margin-left:auto;margin-right:auto}.hero h1{font-size:clamp(34px,8vw,52px)}.hero-arrow{width:40px;height:44px}}
 @media(max-width:520px){.hero-grid,.hero-grid>div:first-child{min-height:480px}.hero-grid>div:first-child{padding:45px 7% 72px}.hero .eyebrow{font-size:11px}.hero-arrow{top:auto;bottom:15px}.hero-arrow.prev{left:12px}.hero-arrow.next{right:12px}.hero-dots{bottom:27px}.brand{font-size:19px}}
 
+
+/* HERO CAROUSEL FIX: full-bleed background with readable overlay */
+.hero{padding:0!important;background:#07101c!important;overflow:hidden;position:relative}
+.hero-grid{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;min-height:550px!important;height:550px!important;display:block!important;position:relative!important;padding:0!important;isolation:isolate}
+.hero-grid>div:first-child{position:relative!important;z-index:3!important;min-height:550px!important;height:100%!important;width:min(100% - 40px,1120px)!important;margin:0 auto!important;padding:55px 20px 75px!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;text-align:right!important;pointer-events:none}
+.hero-grid>div:first-child>*{pointer-events:auto}
+.hero-photo.hero-carousel{position:absolute!important;inset:0!important;z-index:1!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important}
+.hero-photo.hero-carousel #heroSlide{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;opacity:1;filter:saturate(1.1)}
+.hero-photo.hero-carousel:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,14,.24),rgba(3,10,19,.76) 43%,rgba(3,10,19,.5)),linear-gradient(0deg,rgba(2,7,14,.7),transparent 25%,transparent 75%,rgba(2,7,14,.22))}
+.hero-arrow,.hero-caption,.hero-dots{z-index:4!important}
+.hero-arrow{top:48%!important}
+@media(max-width:800px){
+ .hero-grid{height:590px!important;min-height:590px!important}
+ .hero-grid>div:first-child{height:100%!important;min-height:590px!important;width:100%!important;padding:45px 28px 100px!important;align-items:center!important;text-align:center!important}
+ .hero-grid>div:first-child .cta-row{justify-content:center!important}
+ .hero-grid>div:first-child h1{font-size:clamp(32px,8vw,48px)!important;line-height:1.2!important}
+ .hero-grid>div:first-child p{font-size:18px!important}
+ .hero-photo.hero-carousel #heroSlide{object-position:center!important}
+ .hero-arrow{top:auto!important;bottom:18px!important}
+}
+
 </style><meta name="theme-color" content="#101316"><meta property="og:title" content="STEEL DESIGN — Boutique et fabrication métallique"><meta property="og:description" content="Produits métalliques, cabines d’ascenseurs et fabrication sur mesure."></head>
 <body><header class="top"><nav class="wrap"><a class="brand" href="#home">STEEL<span>DESIGN</span></a><div class="links"><a href="#services" data-t="navServices">Services</a><a href="#gallery" data-t="navGallery">Réalisations</a><a href="#store" data-t="navStore">Boutique</a><a href="#catalog" data-t="navCatalog">Catalogue</a><a href="#contact" data-t="navContact">Contact</a></div><div class="actions"><button class="admin-entry" id="adminToggle" type="button">⚙ إدارة المتجر</button><button class="lang active" data-lang="fr">FR</button><button class="lang" data-lang="ar">AR</button><button class="lang" data-lang="en">EN</button></div></nav></header>
 <div class="photo-lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل"><button type="button" id="photoClose" aria-label="إغلاق">×</button><img id="lightboxImage" alt=""><p id="lightboxCaption"></p></div>
