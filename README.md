@@ -10,7 +10,7 @@ Multilingual storefront (French / Arabic / English) for STEEL DESIGN.
 
 ## Setup status
 This repository is the dedicated store repository. The Supabase schema is in `supabase/schema.sql`.
-No live Supabase project, credentials, deployment, or production connection is included yet.
+The Supabase project is connected and the initial product catalog has been seeded. Cloudflare Pages is connected to the GitHub `main` branch; the first deployment is pending.
 
 ## Security
 Never commit database passwords, Supabase secret/service-role keys, access tokens, or customer private data.
