@@ -27,6 +27,41 @@
 .quote-dialog{position:fixed;inset:0;z-index:1000;background:#000b;display:grid;place-items:center;padding:16px}.quote-dialog[hidden]{display:none}.quote-card{position:relative;width:min(100%,520px);max-height:90vh;overflow:auto;background:#172126;color:#fff;border:1px solid #52616a;border-radius:16px;padding:24px;display:grid;gap:10px}.quote-card input,.quote-card textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #64727a;background:#101619;color:white;font:inherit}.quote-close{position:absolute;right:14px;top:12px;font-size:24px}.quote-card label{margin-top:5px}.quote-card [role=status]{min-height:1.3em;color:#f2c16d}
 
 .hero-carousel{position:relative;isolation:isolate}.hero-carousel #heroSlide{transition:opacity .25s,transform .6s;cursor:zoom-in}.hero-carousel:hover #heroSlide{transform:scale(1.035)}.hero-arrow{position:absolute;top:46%;z-index:2;width:42px;height:48px;padding:0;border:1px solid #ffffff66;background:#101316bb;color:white;font-size:30px;line-height:1;border-radius:9px;backdrop-filter:blur(8px)}.hero-arrow.prev{left:12px}.hero-arrow.next{right:12px}.hero-caption{position:absolute;left:16px;right:16px;bottom:48px;padding:10px 13px;background:#101316c9;color:white;border-radius:9px;font-weight:700;backdrop-filter:blur(8px)}.hero-dots{position:absolute;bottom:15px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}.hero-dots button{width:9px;height:9px;min-width:9px;padding:0;border:0;border-radius:50%;background:#ffffff88}.hero-dots button.active{background:var(--gold);transform:scale(1.35)}.item img,.store-card img{cursor:zoom-in;transition:transform .45s,filter .35s}.item:hover img,.store-card:hover img{transform:scale(1.045);filter:brightness(1.08)}.photo-lightbox{position:fixed;inset:0;z-index:2000;background:#050708ed;display:grid;place-items:center;padding:22px}.photo-lightbox[hidden]{display:none}.photo-lightbox img{max-width:min(94vw,1300px);max-height:84vh;object-fit:contain;border-radius:12px;box-shadow:0 18px 70px #000}.photo-lightbox button{position:absolute;top:18px;right:18px;background:#252d32;color:#fff;font-size:25px;width:46px;height:46px;padding:0}.photo-lightbox p{position:absolute;bottom:12px;left:15px;right:15px;text-align:center;color:#eee;margin:0;font-size:14px}@media(max-width:600px){.hero-arrow{width:36px;height:42px}.hero-caption{font-size:13px;bottom:43px}.photo-lightbox{padding:10px}}
+
+/* STEEL DESIGN visual refresh inspired by the approved concept */
+:root{--bg:#080d14;--panel:#121b27;--panel2:#1c2938;--gold:#ed171f;--text:#f7f8fb;--muted:#c1c9d4;--line:#344253}
+body{background:#080d14;color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+.top{background:#080d14ed;border-bottom:1px solid #273445}
+.brand{font-size:25px;letter-spacing:1px}.brand span{color:#f01822}
+.links{color:#f2f4f8;font-weight:650}.links a{padding:10px 0;border-bottom:3px solid transparent}.links a:hover{border-color:#ed171f;color:white}
+.lang.active,.btn.primary{background:#e50916;border-color:#e50916;color:#fff}
+.hero{padding:0;background:#080d14;overflow:hidden}
+.hero-grid{width:100%;max-width:none;min-height:550px;display:block;position:relative;padding:0 5%;isolation:isolate}
+.hero-grid>div:first-child{position:relative;z-index:3;min-height:550px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;width:min(100%,1160px);margin:auto;padding:65px 2% 80px}
+.hero .eyebrow{color:#fff;background:#b50c16d9;border-radius:24px;padding:8px 18px;letter-spacing:0;font-size:15px}
+.hero h1{font-size:clamp(36px,5vw,66px);max-width:760px;text-shadow:0 3px 18px #000;margin:18px 0}
+.hero p{font-size:clamp(17px,2vw,23px);color:#f2f4f8;text-shadow:0 2px 10px #000;max-width:650px}
+.hero .cta-row{justify-content:flex-end}
+.hero .btn{border-radius:28px;padding:13px 25px;font-weight:800}
+.hero-photo.hero-carousel{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none;z-index:1}
+.hero-photo.hero-carousel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#02060bc9 0%,#07101c8c 42%,#07101c65 100%),linear-gradient(0deg,#080d14 0%,transparent 20%,transparent 85%,#080d14aa);pointer-events:none}
+.hero-carousel #heroSlide{width:100%;height:100%;object-fit:cover;filter:saturate(1.12);transform:none!important}
+.hero-arrow{top:48%;width:52px;height:56px;border-radius:50%;background:#07101cc9;border:1px solid #ffffff88;font-size:34px}
+.hero-caption{display:none}.hero-dots{bottom:22px}.hero-dots button{width:11px;height:11px}.hero-dots button.active{background:#ed171f}
+.section{padding-top:58px;padding-bottom:58px}
+.section h2{font-weight:850}
+.service{position:relative;overflow:hidden;min-height:190px;background:linear-gradient(0deg,#080d14f0,#101a29c9),var(--panel);border:1px solid #435064;border-radius:17px;box-shadow:0 12px 30px #0005}
+.service:after{content:"";display:block;width:42px;height:3px;background:#ed171f;margin-top:18px;box-shadow:0 0 16px #ed171f}
+.service .num{color:#ff343d}
+.item,.store-card{border-radius:17px;border-color:#435064;box-shadow:0 12px 30px #0005}
+.item img{height:250px}.item-info{background:linear-gradient(180deg,#131d2a,#0c121b)}
+.item-info small,.store-pill{color:#ff3b43}
+.tag{border-color:#ed171f;color:#fff}
+.catalog-note,.basket,.book-shell,.contact{background:#111a26;border-color:#344253}
+.btn{border-radius:10px}
+@media(max-width:800px){.hero-grid{min-height:510px;padding:0 4%}.hero-grid>div:first-child{min-height:510px;align-items:center;text-align:center;padding:60px 4% 75px}.hero .cta-row{justify-content:center}.hero p{margin-left:auto;margin-right:auto}.hero h1{font-size:clamp(34px,8vw,52px)}.hero-arrow{width:40px;height:44px}}
+@media(max-width:520px){.hero-grid,.hero-grid>div:first-child{min-height:480px}.hero-grid>div:first-child{padding:45px 7% 72px}.hero .eyebrow{font-size:11px}.hero-arrow{top:auto;bottom:15px}.hero-arrow.prev{left:12px}.hero-arrow.next{right:12px}.hero-dots{bottom:27px}.brand{font-size:19px}}
+
 </style><meta name="theme-color" content="#101316"><meta property="og:title" content="STEEL DESIGN — Boutique et fabrication métallique"><meta property="og:description" content="Produits métalliques, cabines d’ascenseurs et fabrication sur mesure."></head>
 <body><header class="top"><nav class="wrap"><a class="brand" href="#home">STEEL<span>DESIGN</span></a><div class="links"><a href="#services" data-t="navServices">Services</a><a href="#gallery" data-t="navGallery">Réalisations</a><a href="#store" data-t="navStore">Boutique</a><a href="#catalog" data-t="navCatalog">Catalogue</a><a href="#contact" data-t="navContact">Contact</a></div><div class="actions"><button class="admin-entry" id="adminToggle" type="button">⚙ إدارة المتجر</button><button class="lang active" data-lang="fr">FR</button><button class="lang" data-lang="ar">AR</button><button class="lang" data-lang="en">EN</button></div></nav></header>
 <div class="photo-lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل"><button type="button" id="photoClose" aria-label="إغلاق">×</button><img id="lightboxImage" alt=""><p id="lightboxCaption"></p></div>
