@@ -137,6 +137,11 @@ body:not(.store-open) #catalog{padding-top:38px}
 .hero-caption{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
 .hero-dots{left:50%;right:auto;transform:translateX(-50%)}
 @media(max-width:650px){.hero{min-height:620px;padding:58px 0}.hero-grid>div:first-child{width:100%}.hero-service{min-width:calc(50% - 8px);padding:12px 8px}.hero h1{font-size:38px}.hero-photo:after{background:#050a12a8}}
+
+/* Temporary catalog-only launch: hide the product shop and portfolio galleries until products are added later. */
+#store,#gallery,.hero-services,.admin-entry,.book-request,.social-hero-tiktok,.social-hero-facebook{display:none!important}
+.links a[href="#store"],.hero .cta-row a[href="#gallery"]{display:none!important}
+#catalog{padding-top:52px}
 </style><meta name="theme-color" content="#101316"><meta property="og:title" content="STEEL DESIGN — Boutique et fabrication métallique"><meta property="og:description" content="Produits métalliques, cabines d’ascenseurs et fabrication sur mesure."></head>
 <body><header class="top"><nav class="wrap"><a class="brand" href="#home" aria-label="STEEL DESIGN"><span class="brand-mark">SD</span><span class="brand-copy">STEEL <b>DESIGN</b><small>Découpe • Pliage • Cabines • Structures</small></span></a><div class="links"><a href="#store" data-t="navServices">Services</a><a href="#store" data-t="navStore">Boutique</a><a href="#catalog" data-t="navCatalog">Catalogue JALI</a><a href="#contact" data-t="navContact">Contact</a></div><div class="actions"><button class="admin-entry" id="adminToggle" type="button">⚙ إدارة المتجر</button><button class="lang active" data-lang="fr">FR</button><button class="lang" data-lang="ar">AR</button><button class="lang" data-lang="en">EN</button></div></nav></header>
 <div class="photo-lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة بالحجم الكامل"><button type="button" id="photoClose" aria-label="إغلاق">×</button><img id="lightboxImage" alt=""><p id="lightboxCaption"></p></div>
@@ -339,8 +344,7 @@ async function loadProducts(){
   const {data,error}=await sb.from('products').select('*').eq('is_active',true).order('sort_order').order('created_at');
   if(error)throw error;
   products=(data||[]).map(p=>({...p,image_url:p.image_path?sb.storage.from('product-images').getPublicUrl(p.image_path).data.publicUrl:(seed.find(x=>x.id===p.slug)?.img||'assets/steel-profiles.jpg')}));
-  if(!products.length)products=seed;
- }catch(e){console.error(e);products=seed;$('categoryGrid').insertAdjacentHTML('beforebegin','<p class="admin-note">تعذر تحميل المنتجات من قاعدة البيانات؛ يتم عرض النماذج الافتراضية مؤقتاً.</p>');}
+ }catch(e){console.error(e);products=[];}
  renderRoute();
 }
 $('backToCategories').addEventListener('click',()=>{location.hash='#store'});
