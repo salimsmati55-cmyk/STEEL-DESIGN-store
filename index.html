@@ -428,6 +428,24 @@ async function adminQuotes(){const {data,error}=await sb.from('quote_requests').
 $('seedProducts').addEventListener('click',async()=>{if(!confirm('إضافة المنتجات الافتراضية الستة إلى قاعدة البيانات؟ لن يتم حذف المنتجات الموجودة.'))return;try{for(let i=0;i<seed.length;i++){const p=seed[i];const {error}=await sb.from('products').upsert({slug:p.id,category:p.cat,name_fr:p.fr,name_ar:p.ar,name_en:p.en,description_fr:p.df,description_ar:p.da,description_en:p.de,image_path:null,is_active:true,sort_order:i},{onConflict:'slug'});if(error)throw error;}await loadProducts();await adminProducts();status('تم إدراج المنتجات الافتراضية. صورها تستخدم صور الموقع الحالية حتى ترفع صوراً إلى المخزن.')}catch(e){status('تعذر الإدراج: '+e.message)}});
 sb.auth.onAuthStateChange(()=>{setTimeout(()=>refreshAdmin().catch(console.error),0)});
 loadProducts().then(renderCart);if(!location.hash)location.hash='#home';refreshAdmin().catch(e=>console.warn('Admin session check:',e));
+
+
+
+<button id="sd-ai-launch" type="button" aria-label="افتح مساعد STEEL DESIGN"><span class="sd-ai-mark">✦</span><span id="sd-ai-launch-label">اسأل مساعدنا الذكي</span></button>
+<section id="sd-ai-panel" aria-label="مساعد STEEL DESIGN" aria-hidden="true">
+ <header class="sd-ai-head"><div class="sd-ai-avatar">SD</div><div class="sd-ai-head-copy"><strong>STEEL DESIGN AI</strong><small id="sd-ai-status">مستشارك لاختيار الحل المناسب</small></div><button id="sd-ai-close" type="button" aria-label="إغلاق">×</button></header>
+ <div id="sd-ai-log" role="log" aria-live="polite"></div>
+ <div class="sd-ai-quick" id="sd-ai-quick">
+  <button type="button" data-prompt="أريد تصنيع كابينة مصعد حسب الطلب">كبائن المصاعد</button>
+  <button type="button" data-prompt="أحتاج قص صفائح بالليزر">قص الليزر</button>
+  <button type="button" data-prompt="أحتاج ثني وطي الصفائح المعدنية">الثني والطي</button>
+  <button type="button" data-prompt="أريد منتجات زخرفة JALI">كتالوج JALI</button>
+ </div>
+ <div class="sd-ai-compose"><textarea id="sd-ai-input" rows="1" placeholder="اكتب سؤالك هنا…"></textarea><button id="sd-ai-send" type="button">إرسال</button></div>
+ <div class="sd-ai-foot" id="sd-ai-foot">محادثتك لا تُحفظ. لا ترسل معلومات حساسة.</div>
+ <a class="sd-ai-contact" id="sd-ai-wa" href="https://wa.me/213662698118" target="_blank" rel="noopener">تواصل مباشرة عبر واتساب · 0662698118</a>
+</section>
+<script>
 /* STEEL DESIGN AI assistant */
 (()=>{
  const endpoint='https://steel-design-assistant.salimsmati55.workers.dev/chat';
@@ -450,19 +468,4 @@ loadProducts().then(renderCart);if(!location.hash)location.hash='#home';refreshA
 })();
 </script>
 
-
-<button id="sd-ai-launch" type="button" aria-label="افتح مساعد STEEL DESIGN"><span class="sd-ai-mark">✦</span><span id="sd-ai-launch-label">اسأل مساعدنا الذكي</span></button>
-<section id="sd-ai-panel" aria-label="مساعد STEEL DESIGN" aria-hidden="true">
- <header class="sd-ai-head"><div class="sd-ai-avatar">SD</div><div class="sd-ai-head-copy"><strong>STEEL DESIGN AI</strong><small id="sd-ai-status">مستشارك لاختيار الحل المناسب</small></div><button id="sd-ai-close" type="button" aria-label="إغلاق">×</button></header>
- <div id="sd-ai-log" role="log" aria-live="polite"></div>
- <div class="sd-ai-quick" id="sd-ai-quick">
-  <button type="button" data-prompt="أريد تصنيع كابينة مصعد حسب الطلب">كبائن المصاعد</button>
-  <button type="button" data-prompt="أحتاج قص صفائح بالليزر">قص الليزر</button>
-  <button type="button" data-prompt="أحتاج ثني وطي الصفائح المعدنية">الثني والطي</button>
-  <button type="button" data-prompt="أريد منتجات زخرفة JALI">كتالوج JALI</button>
- </div>
- <div class="sd-ai-compose"><textarea id="sd-ai-input" rows="1" placeholder="اكتب سؤالك هنا…"></textarea><button id="sd-ai-send" type="button">إرسال</button></div>
- <div class="sd-ai-foot" id="sd-ai-foot">محادثتك لا تُحفظ. لا ترسل معلومات حساسة.</div>
- <a class="sd-ai-contact" id="sd-ai-wa" href="https://wa.me/213662698118" target="_blank" rel="noopener">تواصل مباشرة عبر واتساب · 0662698118</a>
-</section>
 </body></html>
