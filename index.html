@@ -7,7 +7,7 @@
 .book-stage{display:flex;align-items:center;justify-content:center;position:relative;min-height:82vh;background:radial-gradient(ellipse,#394247,#151a1d 70%);border-radius:12px;padding:8px;overflow:hidden}
 .book-page{width:min(100%,1320px);height:82vh;min-height:560px;max-height:1120px;background:#fff;border-radius:5px;overflow:hidden;box-shadow:0 12px 35px #0009;position:relative}
 .book-page:before{display:none}
-.book-page #bookImage{display:block;width:100%;height:100%;object-fit:contain;background:white;touch-action:none;user-select:none;-webkit-user-drag:none;transform:translate3d(0,0,0) scale(1);transform-origin:center center;will-change:transform;cursor:zoom-in}
+.book-page #bookImage{display:block;width:100%;height:100%;object-fit:contain;background:white;touch-action:pan-y;user-select:none;-webkit-user-drag:none;transform:translate3d(0,0,0) scale(1);transform-origin:center center;will-change:transform;cursor:zoom-in}
 .turn-btn{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:58px;height:76px;border-radius:12px;background:#151b20eF;border:1px solid #aeb7bb;color:#f2c16d;font-size:46px;line-height:1;cursor:pointer;box-shadow:0 4px 18px #0006}
 #prevPage{left:14px}#nextPage{right:14px}
 .turn-btn:disabled{opacity:.25;cursor:default}
@@ -237,7 +237,7 @@ let zoom=1,panX=0,panY=0,pointers=new Map(),pinchStart=0,pinchZoom=1,lastTap=0;
 function paintZoom(){img.style.transform=`translate3d(${panX}px,${panY}px,0) scale(${zoom})`;img.style.cursor=zoom>1?'grab':'zoom-in';}
 function resetZoom(){zoom=1;panX=0;panY=0;paintZoom();}
 function pointDistance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
-img.addEventListener('pointerdown',e=>{e.preventDefault();img.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const pts=[...pointers.values()];pinchStart=pointDistance(pts[0],pts[1]);pinchZoom=zoom;}});
+img.addEventListener('pointerdown',e=>{img.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const pts=[...pointers.values()];pinchStart=pointDistance(pts[0],pts[1]);pinchZoom=zoom;}});
 img.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const pts=[...pointers.values()];if(pinchStart>0)zoom=Math.max(1,Math.min(4,pinchZoom*pointDistance(pts[0],pts[1])/pinchStart));if(zoom===1){panX=0;panY=0;}paintZoom();}else if(pointers.size===1&&zoom>1){panX+=e.clientX-prev.x;panY+=e.clientY-prev.y;paintZoom();}});
 function endPointer(e){pointers.delete(e.pointerId);if(pointers.size<2)pinchStart=0;}
 img.addEventListener('pointerup',endPointer);img.addEventListener('pointercancel',endPointer);img.addEventListener('lostpointercapture',endPointer);
